@@ -1,0 +1,50 @@
+body {
+  background: #111111;
+  color: #eeeeee;
+  font-family: sans-serif;
+}
+.pair{
+  display: flex;
+  justify-content: center; 
+  gap: 40px;
+}
+.pair img{
+  width: 300px;
+  display: block;
+  border-radius: 8px;
+}
+.pair button{
+  background: #1c1c1c;
+  color: #eeeeee;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  padding: 16px; 
+  cursor: pointer;
+}
+.pair button:hover{
+  border-color: #888888;
+}
+.upload{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 300px;  
+  margin: 40px auto;
+}
+.top {
+  max-width: 500px; 
+  margin: 40px auto;
+} 
+.top-row  {display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+  border-bottom: 1px solid #333333;
+}
+.top-row img  {width: 80px;  
+  border-radius: 8px;
+}
+.upload small  {
+  color: #888888; 
+  font-size: 12px;
+}
