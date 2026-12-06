@@ -48,3 +48,18 @@ body {
   color: #888888; 
   font-size: 12px;
 }
+nav{
+  display: flex;
+  justify-content: center;
+  gap: 24px; 
+  padding: 20px;
+}
+nav a{
+  color: #eeeeee;
+  text-decoration: none; 
+  padding: 8px 16px;
+}
+nav a:hover{
+  background: #1c1c1c; 
+  border-radius: 8px;
+}
