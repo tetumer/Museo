@@ -22,6 +22,7 @@ function Vote() {
     loadPair()
   }, [])
 
+if (!pair) return <p>Loading...</p>
 if (pair.length < 2) return <p>Upload at least 2 arts to start voting.</p>
   return (
     <div>
