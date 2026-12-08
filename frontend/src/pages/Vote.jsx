@@ -7,7 +7,7 @@ function Vote() {
   function loadPair() {
     fetch(`${API}/match`)
       .then(res => res.json())
-      .then(data => setPair(data))
+      .then(data => setPair(Array.isArray(data) ? data : []))
   }
 
   function vote(winnerId, loserId) {
@@ -22,7 +22,7 @@ function Vote() {
     loadPair()
   }, [])
 
-  if (!pair) return <p>Loading...</p>
+if (pair.length < 2) return <p>Upload at least 2 arts to start voting.</p>
   return (
     <div>
       <div className="pair">
