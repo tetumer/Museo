@@ -3,12 +3,17 @@ const express = require('express')
 const cors = require('cors')
 const { createClient } = require('@supabase/supabase-js')
 const app = express()
+app.set('trust proxy', 1)
 const supabase = createClient(process.env.SUPABASE_URL,process.env.SUPABASE_SECRET_KEY)
 const multer = require('multer')
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 } })
 const sharp = require('sharp')
+const rateLimit = require('express-rate-limit')
+const crypto = require('crypto')
 app.use(cors())
 app.use(express.json())
+
+
 
 function calcElo(winnerElo, loserElo) { 
   const expected = 1 / (1 + 10 ** ((loserElo - winnerElo) / 400))
@@ -38,11 +43,14 @@ while (candidates.length === 0) {
 const second = candidates[Math.floor(Math.random() * candidates.length)]
 res.json([first, second])
 })
-
-app.post('/vote', async (req, res) => {
+const voteLimiter = rateLimit({ windowMs: 60 * 1000, limit: 30 })
+app.post('/vote', voteLimiter, async (req, res) => {
   const { winnerId, loserId } = req.body
   if (!winnerId || !loserId || winnerId === loserId) return res.status(400).json({ error: 'Bad vote' })
-
+  const ipHash = crypto.createHash('sha256').update(req.ip).digest('hex')
+  const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+  const { count } = await supabase.from('vote_log').select('*', { count: 'exact', head: true }).eq('ip_hash', ipHash).gte('created_at', since)
+  if (count >= 20) return res.status(429).json({ error: 'Daily vote limit reached' })
   const { data, error } = await supabase.from('images').select('id, elo, times_rated').in('id', [winnerId, loserId])
   if (error) return res.status(500).json({ error: error.message })
   if (data.length !== 2) return res.status(404).json({ error: 'Art not found' })
@@ -53,7 +61,7 @@ app.post('/vote', async (req, res) => {
 
   await supabase.from('images').update({ elo: result.newWinner, times_rated: winner.times_rated + 1 }).eq('id', winnerId)
   await supabase.from('images').update({ elo: result.newLoser, times_rated: loser.times_rated + 1 }).eq('id', loserId)
-
+  await supabase.from('vote_log').insert({ ip_hash: ipHash })
   res.json(result)
 })
 
