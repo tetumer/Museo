@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react'
+import { API } from '../config.js'
 const IMG_URL = 'https://dlnusibbbhawniagkcyc.supabase.co/storage/v1/object/public/arts/'
 function Top(){
     const [top, setTop] = useState(null)
     
   useEffect(() => {
-    fetch('http://localhost:3000/top')
+    fetch(`${API}/top`)
     .then(res => res.json())
     .then(data => setTop(data))
   }, [])

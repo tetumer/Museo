@@ -1,16 +1,17 @@
 import { useState, useEffect } from 'react'
+import { API } from '../config.js'
 const IMG_URL = 'https://dlnusibbbhawniagkcyc.supabase.co/storage/v1/object/public/arts/'
 function Vote() {
   const [pair, setPair] = useState(null)
 
   function loadPair() {
-    fetch('http://localhost:3000/match')
+    fetch(`${API}/match`)
       .then(res => res.json())
       .then(data => setPair(data))
   }
 
   function vote(winnerId, loserId) {
-    fetch('http://localhost:3000/vote', {
+    fetch(`${API}/vote`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ winnerId, loserId })

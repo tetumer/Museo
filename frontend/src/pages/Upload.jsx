@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API } from '../config.js'
 function Upload() { 
     const [uploader, setUploader] = useState('')
     const [title, setTitle] = useState('')
@@ -13,7 +14,7 @@ function Upload() {
     form.append('uploader', uploader)
     form.append('title', title)
 
-    fetch('http://localhost:3000/upload', { method: 'POST', body: form })
+    fetch(`${API}/upload`, { method: 'POST', body: form })
       .then(() => {
         setUploader('')
         setTitle('')
