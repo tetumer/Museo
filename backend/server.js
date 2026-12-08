@@ -61,8 +61,9 @@ app.post('/upload', upload.single('image'), async (req, res) => {
   const filename = Date.now() + '-' + req.file.originalname
   const name = (req.body.uploader || '').replace(/[^a-zA-Z0-9 ]/g, '').slice(0, 30)
   const svg = Buffer.from('<svg width="400" height="60"><text x="10" y="40" font-size="32" fill="white" fill-opacity="0.6">© ' + name + '</text></svg>')
+  let cleaned
   try {
-    let cleaned = await sharp(req.file.buffer).rotate().resize({ width: 1000, withoutEnlargement: true }).composite([{ input: svg, gravity: 'southeast' }]).toBuffer()
+     cleaned = await sharp(req.file.buffer).rotate().resize({ width: 1000, withoutEnlargement: true }).composite([{ input: svg, gravity: 'southeast' }]).toBuffer()
    } catch { 
     return res.status(400).json({ error: 'Not a valid image' })
     }
